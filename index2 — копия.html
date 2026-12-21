@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Плюшева підлога-пазл — Теплий та м'який килимок для дому</title>
+  <!-- Meta Pixel Code -->
+  <!--
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://facebook.net');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  -->
+  <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #eef1f5;
+      --bg-card: #ffffff;
+      --bg-soft: #fff6f2;
+      --text-main: #1c1e21;
+      --text-muted: #65676b;
+      --accent: #ff5722;
+      --accent-hover: #e64a19;
+      --accent-glow: rgba(255, 87, 34, 0.45);
+      --green: #16a34a;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.45;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      box-shadow: 0 0 30px rgba(0,0,0,0.06);
+      overflow-x: hidden;
+    }
+
+    section { padding: 24px 18px; border-bottom: 8px solid var(--bg-outer); }
+    section:last-of-type { border-bottom: none; }
+
+    h1, h2, h3 { font-weight: 800; line-height: 1.25; }
+    h1 { font-size: 26px; text-align: center; margin-bottom: 8px; }
+    .hero-sub { text-align: center; font-size: 15px; font-weight: 600; color: var(--text-muted); margin-bottom: 16px; }
+    h2 { font-size: 22px; text-align: center; margin-bottom: 18px; }
+    h3 { font-size: 18px; margin-bottom: 8px; }
+    p { margin-bottom: 12px; color: #333; }
+
+    /* Таймер */
+    .timer-wrap { text-align: center; margin-bottom: 14px; }
+    .timer-title { font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.5px; }
+    .timer-boxes { display: flex; justify-content: center; gap: 10px; }
+    .timer-box {
+      background: #1c1e21;
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 72px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .timer-num { font-size: 26px; font-weight: 800; display: block; line-height: 1.1; }
+    .timer-lbl { font-size: 11px; text-transform: uppercase; opacity: 0.8; }
+
+    /* Банер */
+    .promo-banner {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Зображення та заглушка */
+    .img-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+    .img-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .img-placeholder {
+      width: 100%;
+      min-height: 260px;
+      background: #cbd5e1;
+      color: #334155;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Бейджі */
+    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .badge-item {
+      background: var(--bg-soft);
+      border: 1px solid #ffd8cc;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .badge-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+    /* Вибір кольору в оффері */
+    .colors-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .colors-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .color-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .color-dot.active {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* Ціна */
+    .price-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .old-price { font-size: 16px; color: var(--text-muted); text-decoration: line-through; display: block; font-weight: 600; }
+    .old-price-label { font-size: 11px; color: var(--text-muted); display: block; }
+    .discount-badge {
+      background: #ef4444;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transform: rotate(-3deg);
+    }
+    .new-price { font-size: 32px; font-weight: 800; color: var(--accent); line-height: 1; }
+
+    /* Кнопка */
+    .btn {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      text-transform: uppercase;
+      padding: 18px 20px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      animation: pulse 2s infinite;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.7; cursor: not-allowed; animation: none; }
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 var(--accent-glow); }
+      70% { transform: scale(1.02); box-shadow: 0 0 0 12px rgba(255, 87, 34, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 87, 34, 0); }
+    }
+
+    /* Чек-ліст */
+    .check-list { list-style: none; margin: 18px 0 14px; }
+    .check-list li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .check-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .stock-left {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .stock-left span {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Слоган */
+    .slogan {
+      text-align: center;
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      margin: 14px 0 18px;
+      text-transform: uppercase;
+    }
+
+    /* Картки переваг */
+    .adv-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .adv-num {
+      font-size: 42px;
+      font-weight: 800;
+      color: #cbd5e1;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    /* Характеристики */
+    .spec-list { list-style: none; margin-bottom: 20px; }
+    .spec-list li {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .spec-list li:last-child { border-bottom: none; }
+
+    /* Відгуки */
+    .rating-head { text-align: center; margin-bottom: 18px; }
+    .rating-score { font-size: 28px; font-weight: 800; }
+    .stars { color: #f59e0b; font-size: 20px; letter-spacing: 2px; }
+    .rating-sub { font-size: 13px; color: var(--text-muted); }
+
+    .review-card {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .rev-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rev-name { font-weight: 700; font-size: 15px; }
+    .rev-meta { font-size: 12px; color: var(--text-muted); }
+    .rev-stars { color: #f59e0b; font-size: 14px; }
+    .review-card p { margin-bottom: 0; font-size: 14.5px; }
+
+    /* Кроки замовлення */
+    .steps { display: flex; flex-direction: column; gap: 14px; }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-soft);
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .step-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-weight: 700; font-size: 16px; }
+
+    /* Калькулятор кількості по кожному кольору в формі */
+    .multi-color-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .mc-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .mc-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      flex-shrink: 0;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .qty-btn:active { background: #e2e8f0; }
+    .qty-val { font-size: 17px; font-weight: 800; min-width: 22px; text-align: center; }
+
+    .total-summary {
+      background: var(--bg-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-label { font-size: 14px; font-weight: 700; }
+    .total-sub { font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; margin-top: 2px; }
+    .total-prices { text-align: right; }
+    .total-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; display: block; }
+    .total-new { font-size: 22px; font-weight: 800; color: var(--accent); }
+
+    /* Форма */
+    .order-form { margin-top: 12px; }
+    .form-title { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 16px; }
+    .input-group { margin-bottom: 12px; }
+    .input-field {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-field:focus { border-color: var(--accent); }
+    .error-msg { color: #dc2626; font-size: 13px; font-weight: 600; margin-top: 4px; display: none; }
+    .success-box {
+      display: none;
+      background: #dcfce7;
+      border: 2px solid var(--green);
+      color: #14532d;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 17px;
+      margin-top: 14px;
+    }
+
+    /* Футер */
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #f8fafc;
+    }
+    footer a { color: var(--text-muted); text-decoration: underline; }
+
+ /* Повноекранне вікно Дякуємо (Thank You) */
+    .ty-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #f8fafc;
+      z-index: 9999;
+      overflow-y: auto;
+      padding: 24px 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .ty-overlay.active {
+      display: flex;
+    }
+    .ty-card {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+    .ty-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--green);
+      font-size: 38px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .ty-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+    .ty-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .ty-summary {
+      background: var(--bg-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      font-size: 14px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .ty-back-btn {
+      display: inline-block;
+      background: #e2e8f0;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- БЛОК 1: Головний оффер -->
+  <section>
+    <h1>Тепла та м'яка плюшева підлога для вашого дому</h1>
+    <div class="hero-sub">Захист від холодної підлоги та затишна зона для відпочинку за 2 хвилини</div>
+
+    <div class="img-box">
+      <img src="q1.png" alt="Плюшева підлога-пазл" onerror="this.outerHTML='<div class=\'img-placeholder\'>q1.png</div>'">
+    </div>
+
+    <div class="badges">
+      <div class="badge-item"><span class="badge-icon">🚚</span>Доставка по Україні</div>
+      <div class="badge-item"><span class="badge-icon">⏳</span>Обмежена пропозиція</div>
+      <div class="badge-item"><span class="badge-icon">💳</span>Оплата при отриманні</div>
+    </div>
+
+    <div class="colors-wrap">
+      <span class="colors-label">Колір: <strong class="selected-color-name">Сірий</strong></span>
+      <div class="color-dots">
+        <span class="color-dot active" style="background: #8c9095;" data-name="Сірий" title="Сірий" onclick="selectColor(this)"></span>
+        <span class="color-dot" style="background: #82c91e;" data-name="Салатовий" title="Салатовий" onclick="selectColor(this)"></span>
+        <span class="color-dot" style="background: #8b5a3c;" data-name="Коричневий" title="Коричневий" onclick="selectColor(this)"></span>
+        <span class="color-dot" style="background: #141414;" data-name="Чорний" title="Чорний" onclick="selectColor(this)"></span>
+      </div>
+    </div>
+
+     <div class="price-block">
+      <div>
+        <span class="old-price-label">Звичайна ціна:</span>
+        <span class="old-price" id="heroOldPrice">290 грн</span>
+      </div>
+      <div class="discount-badge">-22%</div>
+      <div class="new-price" id="heroNewPrice">227 грн</div>
+    </div>
+
+    <a href="#order" class="btn">Замовити по знижці</a>
+
+    <ul class="check-list">
+      <li>Надійна теплоізоляція від холодної підлоги</li>
+      <li>Ніжний плюшевий ворс приємний для ніг</li>
+      <li>Швидко збирається під розмір будь-якої кімнати</li>
+      <li>Безпечна м'яка основа товщиною 1 см</li>
+      <li>Легко чиститься та миється при забрудненні</li>
+    </ul>
+
+    <div class="stock-left">Залишилось <span>85 шт</span> по знижці</div>
+  </section>
+
+  <!-- БЛОК 2: Опис -->
+  <section>
+    <h2>М'який плюшевий килимок-пазл для вашого затишку</h2>
+    <p>Це модульне покриття на підлогу, яке поєднує пружну основу та ніжний ворсистий плюш. Воно миттєво вирішує проблему холодної плитки чи ламінату, створюючи теплу зону для ігор дітей та відпочинку. Просто з'єднайте пазли між собою за пару хвилин без жодного клею.</p>
+    <div class="slogan">Тепло · М'яко · Практично</div>
+    <a href="#order" class="btn">Замовити по знижці</a>
+  </section>
+
+  <!-- БЛОК 3: 4 картки переваг -->
+  <section>
+    <h2>Чому обирають підлогу-пазл</h2>
+
+    <div class="adv-card">
+      <div class="adv-num">01</div>
+      <div class="img-box">
+        <img src="zel_sv1.jpg" alt="Теплоізоляція" onerror="this.outerHTML='<div class=\'img-placeholder\'>q2.png</div>'">
+      </div>
+      <h3>Більше ніяких холодних ніг</h3>
+      <p>Щільний базовий шар 10 мм працює як термос і не пропускає холод від бетону чи плитки. Ви та ваші діти можете спокійно сидіти на підлозі навіть взимку.</p>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-num">02</div>
+      <div class="img-box">
+        <img src="zel_sv2.jpg" alt="М'який ворс" onerror="this.outerHTML='<div class=\'img-placeholder\'>q3.png</div>'">
+      </div>
+      <h3>Неймовірна м'якість кожного кроку</h3>
+      <p>Пухнастий ворс висотою 3,5 мм дарує відчуття затишного пледа під ногами. Килимок пом'якшує падіння малюків під час активних ігор.</p>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-num">03</div>
+      <div class="img-box">
+        <img src="zel_3.jpg" alt="Зручний розмір" onerror="this.outerHTML='<div class=\'img-placeholder\'>q4.png</div>'">
+      </div>
+      <h3>Ідеально під вашу кімнату</h3>
+      <p>Великий формат 60×60 см дозволяє застелити будь-яку площу — від маленького куточка біля ліжка до всієї вітальні. За потреби пазли легко підрізаються під кути чи меблі.</p>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-num">04</div>
+      <div class="img-box">
+        <img src="zel_sv1.jpg" alt="Легке прибирання" onerror="this.outerHTML='<div class=\'img-placeholder\'>q5.png</div>'">
+      </div>
+      <h3>Легке прибирання за 1 хвилину</h3>
+      <p>Якщо пролили сік чи забруднили одну ділянку, не потрібно прати весь килим. Достатньо зняти один пазл, промити його водою та висушити.</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 4: Характеристики -->
+  <section>
+    <h2>Характеристики товару</h2>
+    <div class="img-box">
+      <img src="ser_sv1.jpg" alt="Характеристики" onerror="this.outerHTML='<div class=\'img-placeholder\'>har.png</div>'">
+    </div>
+    <ul class="spec-list">
+      <li><span>📐</span> <div><strong>Розмір одного пазла:</strong> 60 × 60 × 1 см</div></li>
+      <li><span>🧸</span> <div><strong>Матеріал поверхні:</strong> плюшевий ворсистий матеріал</div></li>
+      <li><span>🛡️</span> <div><strong>Товщина основного шару:</strong> 10 мм (пружна теплоізоляція)</div></li>
+      <li><span>✨</span> <div><strong>Висота ворсу:</strong> 3,5 мм</div></li>
+      <li><span>🧩</span> <div><strong>Тип з'єднання:</strong> надійні замки «ластівчин хвіст»</div></li>
+    </ul>
+    <a href="#order" class="btn">Замовити по знижці</a>
+  </section>
+
+  <!-- БЛОК 5: Відгуки -->
+  <section>
+    <h2>Відгуки наших покупців</h2>
+    <div class="rating-head">
+      <div class="rating-score">4.9 <span class="stars">★★★★★</span></div>
+      <div class="rating-sub">на основі 142 відгуків</div>
+    </div>
+
+    <div class="review-card">
+      <div class="rev-top">
+        <div class="avatar">О</div>
+        <div>
+          <div class="rev-name">Олена Ковальчук, м. Київ</div>
+          <div class="rev-meta"><span class="rev-stars">★★★★★</span> · 2 дні тому</div>
+        </div>
+      </div>
+      <p>Брала 9 пазлів сірого кольору в дитячу кімнату, бо підлога з ламінату дуже холодна. Зібрали з чоловіком за три хвилини, стиків майже не видно, ворс м'якенький і приємний. Син тепер постійно грається тільки на ньому!</p>
+    </div>
+
+    <div class="review-card">
+      <div class="rev-top">
+        <div class="avatar">М</div>
+        <div>
+          <div class="rev-name">Марина Савченко, м. Львів</div>
+          <div class="rev-meta"><span class="rev-stars">★★★★★</span> · 5 днів тому</div>
+        </div>
+      </div>
+      <p>Замовляла коричневі та чорні пазли, щоб викласти в шахматному порядку біля ліжка. Дуже класна штука, вранці вставати босими ногами одне задоволення. Вже один раз випадково розлили чай — просто зняла один квадрат, помила під краном і за пару годин він висох.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="rev-top">
+        <div class="avatar">Д</div>
+        <div>
+          <div class="rev-name">Дмитро Бондаренко, м. Дніпро</div>
+          <div class="rev-meta"><span class="rev-stars">★★★★★</span> · тиждень тому</div>
+        </div>
+      </div>
+      <p>Відмінна якість за такі гроші. Основний шар справді щільний, не проминається і добре тримає тепло від бетону. Менеджер швидко передзвонив, відправили Новою Поштою в той же день, оплатив після огляду на пошті.</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 6: Як замовити -->
+  <section>
+    <h2>Як зробити замовлення</h2>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-circle">1</div>
+        <div class="step-text">Залиште заявку на сайті</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">2</div>
+        <div class="step-text">Отримайте дзвінок менеджера</div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">3</div>
+        <div class="step-text">Оплатіть при отриманні на Новій Пошті</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 7: Форма замовлення -->
+  <section id="order">
+    <div class="timer-wrap" data-timer>
+      <div class="timer-title">Ця пропозиція закінчиться через:</div>
+      <div class="timer-boxes">
+        <div class="timer-box"><span class="timer-num t-h">00</span><span class="timer-lbl">годин</span></div>
+        <div class="timer-box"><span class="timer-num t-m">00</span><span class="timer-lbl">хвилин</span></div>
+        <div class="timer-box"><span class="timer-num t-s">00</span><span class="timer-lbl">секунд</span></div>
+      </div>
+    </div>
+
+    <div class="promo-banner">🔥 ВСТИГНИ ЗАМОВИТИ ДО ПІДВИЩЕННЯ ЦІН — ЗАМОВЛЯЙ ПЛЮШЕВІ ПАЗЛИ СЬОГОДНІ ПО ЗНИЖЦІ</div>
+
+    <div class="img-box">
+      <img src="q1.png" alt="Плюшева підлога-пазл" onerror="this.outerHTML='<div class=\'img-placeholder\'>q1.png</div>'">
+    </div>
+
+    <div class="badges">
+      <div class="badge-item"><span class="badge-icon">🚚</span>Доставка по Україні</div>
+      <div class="badge-item"><span class="badge-icon">⏳</span>Обмежена пропозиція</div>
+      <div class="badge-item"><span class="badge-icon">💳</span>Оплата при отриманні</div>
+    </div>
+
+    <div class="form-title">Оберіть кількість по кольорах</div>
+
+     <div class="multi-color-list">
+      <div class="mc-row">
+        <div class="mc-info">
+          <span class="mc-dot" style="background: #8c9095;"></span>
+          <div>
+            <div>Сірий</div>
+            <div style="font-size: 12px; color: var(--accent); font-weight: 800;">227 грн / шт</div>
+          </div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeColorQty('Сірий', -1)">−</button>
+          <span class="qty-val" id="qty-Сірий">1</span>
+          <button type="button" class="qty-btn" onclick="changeColorQty('Сірий', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="mc-row">
+        <div class="mc-info">
+          <span class="mc-dot" style="background: #82c91e;"></span>
+          <div>
+            <div>Салатовий</div>
+            <div style="font-size: 12px; color: var(--accent); font-weight: 800;">143 грн / шт</div>
+          </div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeColorQty('Салатовий', -1)">−</button>
+          <span class="qty-val" id="qty-Салатовий">0</span>
+          <button type="button" class="qty-btn" onclick="changeColorQty('Салатовий', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="mc-row">
+        <div class="mc-info">
+          <span class="mc-dot" style="background: #8b5a3c;"></span>
+          <div>
+            <div>Коричневий</div>
+            <div style="font-size: 12px; color: var(--accent); font-weight: 800;">227 грн / шт</div>
+          </div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeColorQty('Коричневий', -1)">−</button>
+          <span class="qty-val" id="qty-Коричневий">0</span>
+          <button type="button" class="qty-btn" onclick="changeColorQty('Коричневий', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="mc-row">
+        <div class="mc-info">
+          <span class="mc-dot" style="background: #141414;"></span>
+          <div>
+            <div>Чорний</div>
+            <div style="font-size: 12px; color: var(--accent); font-weight: 800;">77 грн / шт</div>
+          </div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="changeColorQty('Чорний', -1)">−</button>
+          <span class="qty-val" id="qty-Чорний">0</span>
+          <button type="button" class="qty-btn" onclick="changeColorQty('Чорний', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Підсумкова вартість -->
+    <div class="total-summary">
+      <div>
+        <div class="total-label">Разом: <span id="totalQtyText">1 шт</span></div>
+        <span class="total-sub" id="areaHint">Площа покриття: 0.36 м²</span>
+      </div>
+      <div class="total-prices">
+        <span class="total-old" id="totalOld">290 грн</span>
+        <span class="total-new" id="totalNew">227 грн</span>
+      </div>
+    </div>
+
+    <form id="leadForm" class="order-form" novalidate>
+      <div class="input-group">
+        <input type="text" id="userName" name="Ім'я клієнта" class="input-field" placeholder="Ваше ім'я" required>
+        <div id="nameError" class="error-msg">Введіть ваше ім'я</div>
+      </div>
+      <div class="input-group">
+        <input type="tel" id="userPhone" name="Телефон" class="input-field" placeholder="+38 (0XX) XXX-XX-XX" required>
+        <div id="phoneError" class="error-msg">Введіть коректний номер телефону</div>
+      </div>
+      <button type="submit" id="submitBtn" class="btn">Придбати</button>
+    </form>
+
+    <div id="successMsg" class="success-box">
+      Дякуємо! Менеджер зв'яжеться з вами найближчим часом
+    </div>
+
+    <div class="stock-left">Залишилось <span>85 шт</span> по знижці</div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    <a href="#order">Політика конфіденційності</a> · Всі права захищено © <span id="year"></span>
+  </footer>
+
+</div>
+
+<!-- Сторінка подяки після замовлення -->
+<div class="ty-overlay" id="thankYouPage">
+  <div class="ty-card">
+    <div class="ty-icon">✓</div>
+    <div class="ty-title">Дякуємо за замовлення!</div>
+    <p class="ty-text">Ваша заявка успішно прийнята. Найближчим часом з вами зв'яжеться наш менеджер для уточнення деталей доставки Новою Поштою.</p>
+    <div class="ty-summary" id="tyOrderSummary"></div>
+    <button type="button" class="ty-back-btn" onclick="closeThankYou()">Повернутися на сайт</button>
+  </div>
+</div>
+
+<script>
+  // Поточний рік у футері
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Ціни та стартова кількість по кожному кольору
+  const colorPrices = {
+    'Сірий': { new: 227, old: 290 },
+    'Салатовий': { new: 143, old: 185 },
+    'Коричневий': { new: 227, old: 290 },
+    'Чорний': { new: 77, old: 100 }
+  };
+
+  const colorCounts = {
+    'Сірий': 1,
+    'Салатовий': 0,
+    'Коричневий': 0,
+    'Чорний': 0
+  };
+
+  const tileArea = 0.36;
+
+  // Клік на кружечок вгорі сторінки — змінює ціну вгорі та обирає колір у формі
+  function selectColor(el) {
+    const colorName = el.getAttribute('data-name');
+    document.querySelectorAll('.colors-wrap').forEach(wrap => {
+      const label = wrap.querySelector('.selected-color-name');
+      if (label) label.textContent = colorName;
+      wrap.querySelectorAll('.color-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.getAttribute('data-name') === colorName);
+      });
+    });
+
+    const heroOld = document.getElementById('heroOldPrice');
+    const heroNew = document.getElementById('heroNewPrice');
+    if (heroOld) heroOld.textContent = colorPrices[colorName].old + ' грн';
+    if (heroNew) heroNew.textContent = colorPrices[colorName].new + ' грн';
+
+    for (let key in colorCounts) {
+      colorCounts[key] = (key === colorName) ? 1 : 0;
+    }
+    updateOrderTotals();
+  }
+
+  // Зміна кількості конкретного кольору кнопками + / -
+  function changeColorQty(colorName, delta) {
+    const totalNow = Object.values(colorCounts).reduce((a, b) => a + b, 0);
+    if (delta > 0 && totalNow >= 85) return;
+    if (delta < 0 && colorCounts[colorName] <= 0) return;
+    if (delta < 0 && totalNow <= 1) return;
+
+    colorCounts[colorName] += delta;
+    updateOrderTotals();
+  }
+
+  function updateOrderTotals() {
+    let totalQty = 0;
+    let totalOld = 0;
+    let totalNew = 0;
+
+    for (let color in colorCounts) {
+      const qty = colorCounts[color];
+      const el = document.getElementById('qty-' + color);
+      if (el) el.textContent = qty;
+
+      totalQty += qty;
+      totalOld += qty * colorPrices[color].old;
+      totalNew += qty * colorPrices[color].new;
+    }
+
+    const area = (totalQty * tileArea).toFixed(2);
+
+    document.getElementById('totalQtyText').textContent = totalQty + ' шт';
+    document.getElementById('areaHint').textContent = 'Площа покриття: ' + area + ' м²';
+    document.getElementById('totalOld').textContent = totalOld + ' грн';
+    document.getElementById('totalNew').textContent = totalNew + ' грн';
+  }
+
+  // Синхронний таймер до кінця поточної доби
+  function updateTimers() {
+    const now = new Date();
+    const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+    let diff = Math.max(0, Math.floor((endOfDay - now) / 1000));
+
+    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+    const s = String(diff % 60).padStart(2, '0');
+
+    document.querySelectorAll('[data-timer]').forEach(timer => {
+      const hEl = timer.querySelector('.t-h');
+      const mEl = timer.querySelector('.t-m');
+      const sEl = timer.querySelector('.t-s');
+      if (hEl) hEl.textContent = h;
+      if (mEl) mEl.textContent = m;
+      if (sEl) sEl.textContent = s;
+    });
+  }
+  updateTimers();
+  setInterval(updateTimers, 1000);
+
+  // Маска телефону +38 (0XX) XXX-XX-XX
+  const phoneInput = document.getElementById('userPhone');
+  phoneInput.addEventListener('focus', () => {
+    if (!phoneInput.value) phoneInput.value = '+38 (0';
+  });
+
+  phoneInput.addEventListener('input', () => {
+    let digits = phoneInput.value.replace(/\D/g, '');
+    if (digits.startsWith('380')) digits = digits.slice(3);
+    else if (digits.startsWith('38')) digits = digits.slice(2);
+    else if (digits.startsWith('0')) digits = digits.slice(1);
+
+    digits = digits.slice(0, 9);
+    let formatted = '+38 (0';
+    if (digits.length > 0) formatted += digits.slice(0, 2);
+    if (digits.length >= 2) formatted += ') ' + digits.slice(2, 5);
+    if (digits.length >= 5) formatted += '-' + digits.slice(5, 7);
+    if (digits.length >= 7) formatted += '-' + digits.slice(7, 9);
+
+    phoneInput.value = formatted;
+  });
+
+  // Валідація та відправка форми на пошту blender1best@gmail.com
+  const form = document.getElementById('leadForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameVal = document.getElementById('userName').value.trim();
+    const phoneDigits = phoneInput.value.replace(/\D/g, '');
+    let valid = true;
+
+    if (nameVal.length < 2) {
+      document.getElementById('nameError').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('nameError').style.display = 'none';
+    }
+
+    if (phoneDigits.length !== 12) {
+      document.getElementById('phoneError').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('phoneError').style.display = 'none';
+    }
+
+    if (!valid) return;
+
+    const orderDetails = Object.entries(colorCounts)
+      .filter(([_, count]) => count > 0)
+      .map(([color, count]) => `${color}: ${count} шт`)
+      .join(', ');
+
+    const totalQty = Object.values(colorCounts).reduce((a, b) => a + b, 0);
+    const totalSum = Object.entries(colorCounts).reduce((sum, [color, qty]) => sum + qty * colorPrices[color].new, 0);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Відправка...';
+
+    // <!-- сюди обробник форми / CRM -->
+    fetch('https://formsubmit.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: 'Нове замовлення: Плюшева підлога-пазл!',
+        _template: 'table',
+        "Ім'я клієнта": nameVal,
+        "Телефон": phoneInput.value,
+        "Склад замовлення": orderDetails,
+        "Всього штук": totalQty + ' шт',
+        "Сума до сплати": totalSum + ' грн'
+      })
+    })
+    .finally(() => {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { value: totalSum, currency: 'UAH' });
+      }
+
+      document.getElementById('tyOrderSummary').innerHTML =
+        `<strong>Ім'я:</strong> ${nameVal}<br>` +
+        `<strong>Телефон:</strong> ${phoneInput.value}<br>` +
+        `<strong>Замовлення:</strong> ${orderDetails} (${totalQty} шт)<br>` +
+        `<strong>До сплати:</strong> ${totalSum} грн`;
+
+      document.getElementById('thankYouPage').classList.add('active');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Придбати';
+      form.reset();
+    });
+  });
+
+  function closeThankYou() {
+    document.getElementById('thankYouPage').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
