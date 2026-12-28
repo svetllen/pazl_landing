@@ -820,9 +820,43 @@
   </section>
 
   <!-- Футер -->
-  <footer>
-    <a href="#order">Політика конфіденційності</a> · Всі права захищено © <span id="year"></span>
+ <footer style="text-align: center; padding: 24px 16px; font-size: 13px; color: #65676b; background: #f8fafc; line-height: 1.6;">
+    <div style="font-weight: 800; color: #1c1e21; font-size: 15px; margin-bottom: 6px;">HIT-MARKET.SHOP</div>
+    <div>Графік роботи: Пн–Нд з 09:00 до 20:00</div>
+    <div style="margin: 10px 0;">
+      <a href="viber://chat?number=%2B380507783204" style="display: inline-block; background: #7360f2; color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 50px; text-decoration: none; font-size: 13px;">💬 Написати менеджеру у Viber</a>
+    </div>
+    <div style="margin-bottom: 12px;">Email: blender1best@gmail.com</div>
+    <div style="font-size: 12px; color: #65676b; margin-bottom: 12px;">
+      Відправка Новою Поштою по всій Україні. Оплата при отриманні після огляду.<br>
+      Обмін та повернення товару протягом 14 днів згідно із законодавством України.
+    </div>
+    <div>
+      <a href="javascript:void(0)" onclick="document.getElementById('policyModal').style.display='flex'" style="color: #65676b; text-decoration: underline;">Політика конфіденційності</a> · 
+      <a href="javascript:void(0)" onclick="document.getElementById('termsModal').style.display='flex'" style="color: #65676b; text-decoration: underline;">Умови обміну та повернення</a>
+    </div>
+    <div style="margin-top: 8px;">Всі права захищено © <span id="year"></span></div>
   </footer>
+
+  <!-- Модальне вікно: Політика конфіденційності -->
+  <div id="policyModal" onclick="if(event.target===this)this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:10000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; max-width:440px; width:100%; border-radius:16px; padding:22px; max-height:80vh; overflow-y:auto; text-align:left; font-size:13px; line-height:1.5; color:#333;">
+      <h3 style="margin-bottom:10px; font-size:17px;">Політика конфіденційності</h3>
+      <p>Інтернет-магазин <strong>hit-market.shop</strong> поважає конфіденційність персональних даних відвідувачів. Залишаючи заявку на сайті (ім'я та номер телефону), ви надаєте згоду на обробку цих даних виключно з метою підтвердження замовлення та організації доставки службою «Нова Пошта».</p>
+      <p>Ми не передаємо ваші контактні дані третім особам, крім кур'єрських служб для виконання доставки, і не використовуємо їх для спам-розсилок.</p>
+      <button type="button" onclick="document.getElementById('policyModal').style.display='none'" style="margin-top:12px; width:100%; padding:12px; background:#1c1e21; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;">Закрити</button>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Умови обміну та повернення -->
+  <div id="termsModal" onclick="if(event.target===this)this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:10000; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; max-width:440px; width:100%; border-radius:16px; padding:22px; max-height:80vh; overflow-y:auto; text-align:left; font-size:13px; line-height:1.5; color:#333;">
+      <h3 style="margin-bottom:10px; font-size:17px;">Умови обміну та повернення</h3>
+      <p>Відповідно до Закону України «Про захист прав споживачів», покупець має право обміняти або повернути товар належної якості протягом <strong>14 календарних днів</strong> з моменту отримання у відділенні «Нової Пошти».</p>
+      <p>Умови повернення: товар не був у використанні, збережено його товарний вигляд, споживчі властивості та оригінальне пакування. У разі виявлення виробничого браку при огляді на пошті обмін або повернення здійснюється за рахунок продавця.</p>
+      <button type="button" onclick="document.getElementById('termsModal').style.display='none'" style="margin-top:12px; width:100%; padding:12px; background:#1c1e21; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;">Закрити</button>
+    </div>
+  </div>
 
 </div>
 
