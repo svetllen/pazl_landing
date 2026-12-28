@@ -838,6 +838,11 @@
 </div>
 
 <script>
+  // === ВСТАВЬТЕ ВАШИ ДАННЫЕ ДЛЯ TELEGRAM НИЖЕ ===
+  const TG_TOKEN = 9010377557:AAFjv9D60ZWUN_tnyWtiikJNjeAV9gbRrbk;
+  const TG_CHAT_ID = 709953184;
+  // ==============================================
+
   // Поточний рік у футері
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -958,7 +963,7 @@
     phoneInput.value = formatted;
   });
 
-  // Валідація та відправка форми на пошту blender1best@gmail.com
+  // Валідація та відправка форми у Telegram
   const form = document.getElementById('leadForm');
   const submitBtn = document.getElementById('submitBtn');
 
@@ -995,22 +1000,30 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Відправка...';
 
-    // <!-- сюди обробник форми / CRM -->
-    fetch('https://formsubmit.co', {
+    const tgMessage = 
+      `📦 <b>Нове замовлення: Плюшева підлога-пазл!</b>\n\n` +
+      `👤 <b>Ім'я:</b> ${nameVal}\n` +
+      `📞 <b>Телефон:</b> ${phoneInput.value}\n` +
+      `🎨 <b>Склад замовлення:</b> ${orderDetails}\n` +
+      `🔢 <b>Всього штук:</b> ${totalQty} шт\n` +
+      `💰 <b>Сума до сплати:</b> ${totalSum} грн`;
+
+    fetch(`https://telegram.org{TG_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        _subject: 'Нове замовлення: Плюшева підлога-пазл!',
-        _template: 'table',
-        "Ім'я клієнта": nameVal,
-        "Телефон": phoneInput.value,
-        "Склад замовлення": orderDetails,
-        "Всього штук": totalQty + ' шт',
-        "Сума до сплати": totalSum + ' грн'
+        chat_id: TG_CHAT_ID,
+        text: tgMessage,
+        parse_mode: 'HTML'
       })
+    })
+    .then(res => {
+      if (!res.ok) throw new Error('Telegram API error');
+    })
+    .catch(err => {
+      console.error('Помилка відправки в Telegram:', err);
     })
     .finally(() => {
       if (typeof fbq === 'function') {
@@ -1034,6 +1047,7 @@
     document.getElementById('thankYouPage').classList.remove('active');
   }
 </script>
+
 
 </body>
 </html>
